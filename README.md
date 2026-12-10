@@ -1,6 +1,6 @@
 # Payment Webhook Gateway
 
-Payment Webhook Gateway is a FastAPI service for receiving, validating, deduplicating, and forwarding payment-provider webhooks.
+This is a FastAPI service for receiving, validating, deduplicating, and forwarding payment-provider webhooks.
 
 Payment providers can deliver the same event more than once, and unverified events can cause incorrect payment updates. This gateway solves that by acting as a reliable boundary: it verifies provider signatures before accepting a webhook, records events idempotently by provider and event ID, and forwards only valid events to the application that owns the payment state.
 
