@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from core.config import settings
 from core.logging import setup_application_logging
 from core.middleware import setup_exception_handlers
-from routes import health
+from routes import health, telemetry
 
 
 @asynccontextmanager
@@ -37,3 +37,4 @@ setup_exception_handlers(app)
 
 # Routes
 app.include_router(health, prefix="/health", tags=["Health"])
+app.include_router(telemetry, prefix="/telemetry", tags=["Telemetry"])
