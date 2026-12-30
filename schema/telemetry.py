@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Optional
+from typing import List
 from pydantic import BaseModel, Field, ConfigDict
 from schema.response import Response
 
@@ -21,3 +21,7 @@ class TelemetrySchema(BaseModel):
 
 class TelemetryResponse(Response):
     data: TelemetrySchema
+
+class ListTelemetryResponse(Response):
+    total: int
+    data: List[TelemetrySchema]

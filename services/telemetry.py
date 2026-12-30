@@ -1,7 +1,12 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from db.repositories import telemetry_repository
-from schema.telemetry import TelemetryCreate, TelemetrySchema, TelemetryResponse
+from schema.telemetry import (
+    TelemetryCreate,
+    TelemetrySchema,
+    TelemetryResponse,
+    ListTelemetryResponse,
+)
 from core.exceptions import TelemetryNotFoundException
 
 class TelemetryService:
@@ -23,6 +28,15 @@ class TelemetryService:
             success=True,
             message="Telemetry fetched successfully",
             data=TelemetrySchema.model_validate(telemetry)
+        )
+
+    async def get_telemetry_by_robot_id(self, db: AsyncSession, robot_id: str) -> ListTelemetryResponse:
+        telemetry_list = await telemetry_repository.get_by_robot_id(db, robot_id)
+        return ListTelemetryResponse(
+            success=True,
+            message="Telemetry fetched successfully",
+            total=len(telemetry_list),
+            data=[TelemetrySchema.model_validate(telemetry) for telemetry in telemetry_list]
         )
 
 telemetry_service = TelemetryService()
