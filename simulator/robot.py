@@ -11,7 +11,7 @@ speed = 100.0       # pixels per second
 turn_rate = 0.0     # radians per second
 LAG = 0.4           # seconds of lag in the steering
 
-KP = 35             # steering strength
+KP = 2.5             # steering strength
 target_x, target_y = 200.0, 150.0
 
 API_URL = "http://localhost:8000/telemetry"
